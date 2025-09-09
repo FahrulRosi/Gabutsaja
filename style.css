@@ -1,0 +1,97 @@
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Halaman awal biasa */
+#main-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: all 0.8s ease;
+}
+
+#main-page h1 { font-size:3rem; margin-bottom:20px; }
+#main-page p { font-size:1.2rem; margin-bottom:30px; }
+#main-page button {
+    background-color:#555;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+}
+#main-page button:hover { background-color:#777; transform: scale(1.05); }
+
+/* Halaman romantis (disembunyikan awalnya) */
+#romantic-page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, #ff9a9e, #fecfef);
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    padding: 40px;
+    transition: all 0.8s ease;
+}
+
+#romantic-page h1 {
+    font-family: 'Sacramento', cursive;
+    font-size:3rem;
+    margin-bottom:20px;
+    color:#ff4b5c;
+}
+#romantic-page p {
+    font-size:1.4rem;
+    margin-bottom:30px;
+    color:#333;
+}
+#romantic-page button {
+    background-color:#ff4b5c;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+}
+#romantic-page button:hover { background-color:#ff7b8a; transform: scale(1.05); }
+
+/* Hati jatuh */
+#hearts {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    pointer-events:none; overflow:hidden;
+    z-index:5;
+}
+.heart {
+    position:absolute;
+    font-size:24px;
+    animation:fall 5s linear infinite;
+    user-select:none;
+}
+@keyframes fall {
+    0% { transform:translateY(-50px) rotate(0deg); opacity:0; }
+    20% { opacity:1; }
+    100% { transform:translateY(100vh) rotate(360deg); opacity:0; }
+}
+
+/* Canvas confetti */
+#confetti {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    pointer-events:none;
+    z-index:4;
+}
